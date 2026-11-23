@@ -8,6 +8,14 @@ vi.mock("@/hooks/useUserQueries", () => ({
 }));
 vi.mock("@/hooks/useMemoQueries", () => ({
   useMemos: () => ({ data: undefined, isLoading: false }),
+  // 补上源码实际使用的 useInfiniteMemos，避免 "No export" 报错
+  useInfiniteMemos: () => ({
+    data: undefined,
+    isLoading: false,
+    fetchNextPage: vi.fn(),
+    hasNextPage: false,
+    isFetchingNextPage: false,
+  }),
 }));
 vi.mock("@/hooks/useCurrentUser", () => ({
   default: () => ({ name: "users/test", id: 1 }),
